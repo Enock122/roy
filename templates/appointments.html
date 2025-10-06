@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Appointments - Patient Management System{% endblock %}
+
+{% block content %}
+<div class="appointment-section">
+    <h2>Schedule New Appointment</h2>
+    <form method="POST" class="appointment-form">
+        <div class="form-group">
+            <label for="patient_id">Patient *</label>
+            <select id="patient_id" name="patient_id" required>
+                <option value="">Select Patient</option>
+                {% if patients %}
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">{{ patient.name }}</option>
+                    {% endfor %}
+                {% endif %}
+            </select>
+            {% if not patients %}
+            <p class="form-help" style="color: #e74c3c; margin-top: 5px;">
+                No patients available. <a href="{{ url_for('add_patient') }}">Add a patient first</a>.
+            </p>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="appointment_date">Appointment Date & Time *</label>
+            <input type="datetime-local" id="appointment_date" name="appointment_date" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="purpose">Purpose *</label>
+            <input type="text" id="purpose" name="purpose" placeholder="e.g., Regular Checkup, Consultation" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Any additional notes..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" {% if not patients %}disabled{% endif %}>
+            Schedule Appointment
+        </button>
+        
+        {% if not patients %}
+        <p class="form-help" style="color: #e74c3c;">
+            You need to add patients before scheduling appointments.
+        </p>
+        {% endif %}
+    </form>
+</div>
+
+<div class="appointments-list">
+    <h2>Appointments</h2>
+    
+    {% if appointments %}
+    <div class="table-container">
+        <table class="appointment-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Date & Time</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.id }}</td>
+                    <td>
+                        {% if appointment.patient_name %}
+                            {{ appointment.patient_name }}
+                        {% else %}
+                            Patient #{{ appointment.patient_id }}
+                        {% endif %}
+                    </td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.purpose }}</td>
+                    <td>
+                        <span class="status-{{ appointment.status|lower }}">
+                            {{ appointment.status }}
+                        </span>
+                    </td>
+                    <td>{{ appointment.notes or 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="no-data">
+        <p>No appointments scheduled.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

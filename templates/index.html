@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Patient Management System</h1>
+    <p>Efficiently manage patient records and appointments</p>
+    
+    <div class="quick-actions">
+        <a href="{{ url_for('add_patient') }}" class="btn btn-primary">Add New Patient</a>
+        <a href="{{ url_for('view_patients') }}" class="btn btn-secondary">View All Patients</a>
+        <a href="{{ url_for('appointments') }}" class="btn btn-tertiary">Manage Appointments</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>Patient Records</h3>
+        <p>Manage complete patient information including medical history</p>
+    </div>
+    <div class="feature-card">
+        <h3>Appointment Scheduling</h3>
+        <p>Schedule and track patient appointments</p>
+    </div>
+    <div class="feature-card">
+        <h3>Search & Filter</h3>
+        <p>Quickly find patients using advanced search</p>
+    </div>
+</div>
+{% endblock %}

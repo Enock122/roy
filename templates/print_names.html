@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Names - Patient Management System{% endblock %}
+
+{% block content %}
+<h2>Patient Names List</h2>
+
+{% if patients %}
+<div class="names-list">
+    {% for patient in patients %}
+    <div class="name-item">
+        <span class="patient-id">#{{ patient.id }}</span>
+        <span class="patient-name">{{ patient.name }}</span>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="print-actions">
+    <button onclick="window.print()" class="btn btn-primary">Print List</button>
+</div>
+{% else %}
+<div class="no-data">
+    <p>No patients found. <a href="{{ url_for('add_patient') }}">Add your first patient</a></p>
+</div>
+{% endif %}
+
+<style>
+@media print {
+    .navbar, .print-actions {
+        display: none;
+    }
+    .names-list {
+        font-size: 18px;
+    }
+}
+</style>
+{% endblock %}

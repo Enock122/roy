@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Patient - Patient Management System{% endblock %}
+
+{% block content %}
+<h2>Edit Patient</h2>
+<form method="POST" class="patient-form">
+    <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" value="{{ patient.name }}" required>
+    </div>
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label for="age">Age *</label>
+            <input type="number" id="age" name="age" value="{{ patient.age }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="gender">Gender *</label>
+            <select id="gender" name="gender" required>
+                <option value="Male" {% if patient.gender == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if patient.gender == 'Female' %}selected{% endif %}>Female</option>
+                <option value="Other" {% if patient.gender == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label for="contact">Contact Number</label>
+        <input type="tel" id="contact" name="contact" value="{{ patient.contact or '' }}">
+    </div>
+    
+    <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3">{{ patient.address or '' }}</textarea>
+    </div>
+    
+    <div class="form-group">
+        <label for="medical_history">Medical History</label>
+        <textarea id="medical_history" name="medical_history" rows="5">{{ patient.medical_history or '' }}</textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Update Patient</button>
+    <a href="{{ url_for('view_patients') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

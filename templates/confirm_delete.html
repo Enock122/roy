@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Delete - Patient Management System{% endblock %}
+
+{% block content %}
+<div class="confirmation">
+    <h2>Confirm Deletion</h2>
+    <div class="warning-message">
+        <p>Are you sure you want to delete the following patient?</p>
+        <div class="patient-details">
+            <h3>{{ patient.name }}</h3>
+            <p>Age: {{ patient.age }} | Gender: {{ patient.gender }}</p>
+            <p>Contact: {{ patient.contact or 'N/A' }}</p>
+        </div>
+        <p class="warning-text">This action cannot be undone!</p>
+    </div>
+    
+    <form method="POST">
+        <button type="submit" class="btn btn-delete">Yes, Delete Patient</button>
+        <a href="{{ url_for('view_patients') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

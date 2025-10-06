@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Search Names - Patient Management System{% endblock %}
+
+{% block content %}
+<h2>Search Patient Names</h2>
+
+<form method="POST" class="search-form">
+    <div class="form-group">
+        <label for="search_term">Search Patient Names</label>
+        <input type="text" id="search_term" name="search_term" placeholder="Enter patient name..." required>
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+{% if patients is defined %}
+    {% if patients %}
+    <div class="search-results">
+        <h3>Search Results ({{ patients|length }} found)</h3>
+        <div class="names-list">
+            {% for patient in patients %}
+            <div class="name-item">
+                <span class="patient-id">#{{ patient.id }}</span>
+                <span class="patient-name">{{ patient.name }}</span>
+                <span class="patient-info">(Age: {{ patient.age }}, Gender: {{ patient.gender }})</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="no-data">
+        <p>No patients found matching your search criteria.</p>
+    </div>
+    {% endif %}
+{% endif %}
+{% endblock %}
